@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema({
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ROLES, default: "user" },
     isVerified: { type: Boolean, default: false },
-    otp: { type: String, select: false },          // bcrypt bilan hash qilingan OTP
+    otp: { type: String, select: false },          
     otpExpires: { type: Date, select: false }
 }, { versionKey: false })
 userSchema.set("toJSON", {

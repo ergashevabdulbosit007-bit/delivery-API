@@ -1,3 +1,4 @@
+const cors = require("cors")
 require("dotenv").config()
 const express = require("express")
 const connectDB = require("./config/db")
@@ -14,6 +15,7 @@ if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 app.use(authRouter)                  
 app.use("/couriers", courierRouter)
